@@ -142,6 +142,23 @@ toko-1 sudah memakai URL itu di `agent-manifest.json` (`allowed_peers`), `links.
    keduanya online.
 4. Jalankan skrip validasi compliance resmi hackathon begitu repo panitia merilisnya.
 
+## Batas yang belum tertutup
+
+Panggilan lintas-origin **belum diuji end-to-end lewat klik nyata di browser** dengan
+kunci API milik pengunjung. Yang sudah terbukti hanya lapisan-lapisan di bawahnya:
+
+| Sudah terbukti | Belum terbukti |
+|---|---|
+| Runtime policy lolos (`bridge-actions.js` hanya melayani `allowed_peers`) | Percakapan agen nyata dari `toko-1` ke `mitra/antar_desa` di dua origin berbeda |
+| `build_network.mjs --check` bersih di kedua situs | Model membaca `quote_shipping` lalu menjawab pengunjung |
+| Tes: toko-1 18/18, mitra 8/8 | Konsen pengunjung dan hasil panggilan lewat UI runtime |
+| `check_partner.mjs --origin https://testwayweb3.github.io` → `OK: can be called` | — |
+| Berkas publik 200 (manifest, network, links, bridge) | — |
+
+Artinya: kontrak, build, dan penyajian publiknya sudah diuji; percakapan penuh
+agen-ke-agen di browser belum. Uji itu butuh kunci API pengunjung dan satu sesi manusia
+di depan layar.
+
 ## Data
 
 Semua toko, menu, harga, alamat, dan nomor telepon di sini **fiktif**. Pesanan
