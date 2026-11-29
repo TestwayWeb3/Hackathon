@@ -1,0 +1,35 @@
+1
+00:00:00,000 --> 00:00:04,000
+Toko ini tidak dirancang untuk kamu. Dia dirancang untuk agent.
+
+2
+00:00:04,000 --> 00:00:14,000
+Sambal Ibu Tini, Cikarang. Empat varian, harga dan alergen tertulis jelas.
+
+3
+00:00:14,000 --> 00:00:26,000
+Setiap tindakan di halaman ini punya nama: baca, tulis, dan yang tidak bisa dibatalkan.
+
+4
+00:00:26,000 --> 00:00:36,000
+Agent memakai kunci AI milik pengunjung sendiri. Server kami tidak menyimpan apa pun.
+
+5
+00:00:36,000 --> 00:00:50,000
+Minta lewat chat. Keranjang ikut berubah.
+
+6
+00:00:50,000 --> 00:01:02,000
+Isi nama. Ambil sendiri di toko.
+
+7
+00:01:02,000 --> 00:01:20,000
+Pesan tidak bisa dibatalkan. Jadi halaman ini minta kamu setuju dulu, bukan percaya begitu saja.
+
+8
+00:01:20,000 --> 00:01:32,000
+Pesanan terbit lengkap dengan nomor. Klik dobel pun tidak jadi dua pesanan.
+
+9
+00:01:32,000 --> 00:01:40,000
+Satu toko. Tiga aksi. Pintunya sudah terbuka.
