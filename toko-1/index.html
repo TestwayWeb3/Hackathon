@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Sambal Ibu Tini, Cikarang: sambal botolan buatan rumahan, kirim se-Jabodetabek, dengan asisten yang bisa memesan.">
+    <title>Sambal Ibu Tini · Cikarang</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="styles.css">
+    <script type="module" src="script.js"></script>
+    <script type="module" src="site.js"></script>
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="#">Sambal <span>Ibu Tini</span></a>
+      <nav aria-label="Navigasi utama"><a href="#menu">Menu</a><a href="#cart">Pesanan</a><a href="#visit">Lokasi</a><a href="#assistant">Tanya</a></nav>
+    </header>
+    <main>
+      <section class="intro" aria-labelledby="welcome">
+        <p class="eyebrow">Jl. Raya Cikarang Barat 24 · Cikarang</p>
+        <h1 id="welcome">Sambal rumahan.<br>Pedas yang jujur.</h1>
+        <p>Digiling tangan tiap pagi. Pilih variannya, kami antar.</p>
+        <p id="demo-note" class="demo-note">Demo pengembang — pesanan disimulasikan, tanpa pembayaran dan tanpa pengiriman nyata.</p>
+      </section>
+      <div class="ordering-layout">
+        <section id="menu" aria-labelledby="menu-heading">
+          <h2 id="menu-heading">Menu</h2>
+          <p id="menu-note">Semua botol 200 ml. Harga dalam rupiah, tanpa biaya tambahan.</p>
+          <p id="kitchen-note">Semua varian mengandung cabai. Varian tanpa terasi ditandai. Dapur bersama, jadi jejak kacang mungkin ada.</p>
+          <div id="menu-items" class="menu-items"></div>
+          <noscript>Aktifkan JavaScript untuk melihat menu dan memesan.</noscript>
+        </section>
+        <section id="cart" class="cart" aria-labelledby="cart-heading">
+          <h2 id="cart-heading">Pesanan kamu</h2>
+          <p id="empty-cart">Keranjang masih kosong. Tambahkan satu botol dulu.</p>
+          <ul id="cart-items" class="cart-items"></ul>
+          <p class="total">Total <strong id="cart-total">Rp0</strong></p>
+          <form id="checkout-form">
+            <label for="customer-name">Nama kamu</label>
+            <input id="customer-name" name="customerName" autocomplete="name" required maxlength="80">
+            <label for="fulfillment">Ambil sendiri atau kirim</label>
+            <select id="fulfillment" name="fulfillment">
+              <option value="pickup">Ambil di toko</option>
+              <option id="delivery-option" value="delivery">Kirim (ongkir dihitung di luar demo)</option>
+            </select>
+            <div id="delivery-fields" hidden>
+              <label for="address">Alamat kirim</label>
+              <textarea id="address" name="address" autocomplete="street-address" rows="3" maxlength="300" disabled></textarea>
+            </div>
+            <label for="order-time">Mau diambil/dikirim jam berapa?</label>
+            <input id="order-time" name="orderTime" type="time">
+            <small id="order-time-note">Kosongkan untuk secepatnya. Jam berlaku untuk hari ini.</small>
+            <button id="place-order" type="submit" disabled>Buat pesanan demo</button>
+          </form>
+        </section>
+      </div>
+      <p id="cart-status" class="visually-hidden" role="status"></p>
+      <section id="confirmation" class="confirmation" aria-labelledby="confirmation-heading" tabindex="-1" hidden>
+        <p class="eyebrow">Terima kasih</p>
+        <h2 id="confirmation-heading">Pesanan demo diterima</h2>
+        <p id="order-summary"></p>
+        <ul id="order-items"></ul>
+        <p id="order-total"></p>
+        <p>Konfirmasi ini simulasi. Muat ulang halaman untuk menghapusnya.</p>
+      </section>
+      <section id="visit" class="visit" aria-labelledby="visit-heading">
+        <h2 id="visit-heading">Cari kami</h2>
+        <p id="visit-note">Kami di Jl. Raya Cikarang Barat 24, sebelah warung kelontong. Telepon 021-5550188.</p>
+        <p id="opening-hours">Buka Selasa sampai Minggu, 08.00 sampai 20.00. Senin tutup.</p>
+        <p id="around-note">Butuh kopi untuk teman makan? Kami bekerja sama dengan
+          <a href="https://kopirakyat.example.com/">Kopi Rakyat</a> (0812-5550162). Pesan langsung ke mereka.
+          Stok dan jadwal kirim ditanyakan ke mitra kami, bukan ke toko ini.</p>
+      </section>
+      <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+        <h2 id="assistant-heading">Tanya Sambal Ibu Tini</h2>
+        <p>Tanyakan varian, tingkat pedas, bahan, jam buka, atau isi keranjang dan buat pesanan demo.</p>
+        <p class="assistant-note">Pesanmu dan data halaman ini dikirim ke penyedia LLM yang kamu pilih di pengaturan. Tindakan yang tidak bisa dibatalkan selalu kamu konfirmasi dulu.</p>
+        <p id="assistant-status" role="status">Menghubungkan asisten… Kalau pesan ini tetap, asisten gagal dimuat. Halaman tetap bisa dipakai langsung.</p>
+        <div id="agent-app">
+          <div data-ns-slot="header"></div>
+          <div class="assistant-tools">
+            <div data-ns-slot="agents"></div>
+            <details class="assistant-settings">
+              <summary>Pengaturan model AI</summary>
+              <div data-ns-slot="settings"></div>
+            </details>
+          </div>
+          <div data-ns-slot="chat"></div>
+        </div>
+      </section>
+    </main>
+    <footer>Sambal Ibu Tini · Jl. Raya Cikarang Barat 24 · 021-5550188 · Contoh situs untuk Pasar Terbuka</footer>
+  </body>
+</html>

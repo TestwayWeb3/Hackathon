@@ -1,0 +1,81 @@
+{
+  "brand": "Sambal Ibu Tini",
+  "networks": [
+    {
+      "name": "toko_sambal_tini",
+      "front_man": "asisten_sambal_tini",
+      "hocon": "./toko_sambal_tini.network.json",
+      "description": "Tanyakan varian sambal, tingkat pedas, bahan dan alergen, isi keranjang dan buat pesanan demo.",
+      "tags": [
+        "agentified-website",
+        "pasar-terbuka"
+      ],
+      "sample_queries": [
+        "Varian mana yang paling pedas dan mana yang tidak pakai terasi?",
+        "Tambahkan dua Sambal Bawang dan satu Sambal Ijo ke keranjang.",
+        "Pesan satu Sambal Setan untuk diambil secepatnya. Nama saya Rina.",
+        "Bisa kirim ke Bandung besok pagi?",
+        "Bisa bayar pakai kartu kredit atau minta faktur pajak?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [
+    "http://localhost:8081"
+  ],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Hanya menghubungi mitra di allowed_peers, setelah pengunjung setuju, plus aksi lokal halaman."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "toko_sambal_tini",
+    "front_man": "asisten_sambal_tini",
+    "available": false,
+    "reason": "Ini bundle statis; fasad MCP publik butuh host aplikasi."
+  },
+  "theme": {
+    "primary": "#8f2b16"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "toko_sambal_tini",
+        "front_man": "asisten_sambal_tini",
+        "aliases": [
+          "toko_sambal_tini",
+          "asisten_sambal_tini"
+        ],
+        "url": "toko_sambal_tini"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_store_state",
+      "add_to_cart",
+      "place_order"
+    ]
+  }
+}

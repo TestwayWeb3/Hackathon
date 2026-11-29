@@ -1,0 +1,20 @@
+# Jangan pernah commit kunci atau rahasia apa pun.
+.env
+.env.*
+*.key
+*.pem
+
+# Dependensi
+node_modules/
+
+# Berkas sistem dan editor
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+.idea/
+.vscode/
+
+# Keluaran sementara
+*.log
+dist/

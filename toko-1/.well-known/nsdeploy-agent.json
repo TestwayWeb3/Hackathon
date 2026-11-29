@@ -1,0 +1,7 @@
+{
+  "protocol": "nsdeploy-agent-mcp/v1",
+  "network": "toko_sambal_tini",
+  "front_man": "asisten_sambal_tini",
+  "available": false,
+  "reason": "Ini bundle statis; fasad MCP publik butuh host aplikasi."
+}

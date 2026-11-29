@@ -1,0 +1,11 @@
+{
+  "networks": [
+    {
+      "name": "toko_sambal_tini"
+    }
+  ],
+  "actions": {
+    "version": 1,
+    "module": "./bridge-actions.js"
+  }
+}

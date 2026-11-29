@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "networks": {
+    "toko_sambal_tini": {},
+    "antar_desa": {
+      "pengiriman": "http://localhost:8081/antar_desa"
+    }
+  }
+}

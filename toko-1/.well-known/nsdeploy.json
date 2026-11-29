@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "toko_sambal_tini",
+      "front_man": "asisten_sambal_tini",
+      "aliases": [
+        "toko_sambal_tini",
+        "asisten_sambal_tini"
+      ],
+      "url": "toko_sambal_tini"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}
