@@ -1,0 +1,54 @@
+1
+00:00:00,000 --> 00:00:04,000
+This shop is not built for you.
+It is built to be operated by an agent.
+
+2
+00:00:04,000 --> 00:00:13,000
+Sambal Ibu Tini, Cikarang.
+Four variants. Prices and allergens spelled out.
+
+3
+00:00:13,000 --> 00:00:22,000
+Every action has a declared type:
+read, write, or irreversible.
+
+4
+00:00:22,000 --> 00:00:30,000
+Your AI key stays in your browser.
+The shop server keeps nothing.
+
+5
+00:00:30,000 --> 00:00:40,000
+The shop is not alone.
+A partner agent serves the next town.
+
+6
+00:00:40,000 --> 00:00:52,000
+Two read-only actions, nothing else.
+get_site_state and quote_shipping.
+
+7
+00:00:52,000 --> 00:01:03,000
+Closed by default.
+Only the named partner, after you allow it.
+
+8
+00:01:03,000 --> 00:01:12,000
+Two origins. One conversation.
+The visitor approves every crossing.
+
+9
+00:01:12,000 --> 00:01:22,000
+Order by chat.
+The basket follows the conversation.
+
+10
+00:01:22,000 --> 00:01:32,000
+Irreversible means it asks first.
+expectedVersion: a double click is not a double order.
+
+11
+00:01:32,000 --> 00:01:40,000
+github.com/TestwayWeb3/Hackathon
+Open Agentic Web Challenge
