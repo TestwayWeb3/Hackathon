@@ -15,13 +15,6 @@ import { trustedHtml } from "../runtime/trusted-types.js";
  */
 class BridgeActions {
   /**
-   * Situs yang boleh memanggil bacaan ini, sebagai origin persis dengan portnya.
-   */
-  static CALLERS = [
-    "http://localhost:8081",
-  ];
-
-  /**
    * Setiap situs di web, untuk bacaan yang hanya mengembalikan apa yang sudah tampil di
    * halaman publik, seperti harga atau menu.
    */

@@ -16,9 +16,9 @@ Lalu buka `http://127.0.0.1:8082/`.
 
 | Berkas | Isi |
 |--------|-----|
-| `agent-manifest.json` | jaringan `toko_sambal_tini`, front man `asisten_sambal_tini`, `allowed_peers: ["http://localhost:8081"]`, `peer_policy.mode: closed`, 3 `agentTools` |
+| `agent-manifest.json` | jaringan `toko_sambal_tini`, front man `asisten_sambal_tini`, `allowed_peers: ["https://testwayweb3.github.io"]`, `peer_policy.mode: closed`, 3 `agentTools` |
 | `toko_sambal_tini.network.json` | hasil build dari `toko_sambal_tini.hocon` (jangan diedit tangan) |
-| `links.json` | ekspor jaringan sendiri + impor `antar_desa` di port 8081 |
+| `links.json` | ekspor jaringan sendiri + impor `antar_desa` di `https://testwayweb3.github.io/Hackathon/mitra/antar_desa` |
 
 ## Validasi
 
@@ -66,7 +66,8 @@ Belum ada `git init`, belum ada push. Itu langkah user nanti.
 
 ## Catatan
 
-- `https://api.otari.ai/api/v1` sebagai `allowed_peers` belum dipakai; mitra `antar_desa`
-  masih `http://localhost:8081` (hanya jalan di mesin ini). Ganti ke URL https mitra
-  sebelum hosting, lalu build ulang.
+- Mitra `antar_desa` adalah situs terpisah (origin berbeda) di
+  `https://testwayweb3.github.io/Hackathon/mitra/antar_desa`. Asisten toko memanggil
+  `Hackathon_mitra_antar_desa` setelah pengunjung setuju di kartu izin; tidak ada
+  panggilan lintas-origin sebelum itu.
 - `runtime/` tidak diubah sama sekali (diverifikasi hash per berkas).

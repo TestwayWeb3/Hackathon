@@ -25,12 +25,12 @@
     "byok_router": "https://api.otari.ai/api/v1"
   },
   "allowed_peers": [
-    "http://localhost:8081"
+    "https://testwayweb3.github.io"
   ],
   "peer_policy": {
     "mode": "closed",
     "deny_origins": [],
-    "note": "Hanya menghubungi mitra di allowed_peers, setelah pengunjung setuju, plus aksi lokal halaman."
+    "note": "Hanya menghubungi situs mitra di allowed_peers setelah pengunjung setuju, plus aksi lokal halaman."
   },
   "agent_mcp": {
     "protocol": "nsdeploy-agent-mcp/v1",

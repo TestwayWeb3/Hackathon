@@ -31,9 +31,9 @@
     },
 
     # Nama yang ditampilkan kartu izin untuk setiap jaringan mitra, dikunci dengan URL
-    # persis di "tools" agen pemanggil. URL ini hanya bekerja di mesin ini.
+    # persis di "tools" agen pemanggil.
     "link_labels": {
-        "http://localhost:8081/antar_desa": "Antar Desa (jadwal kirim)"
+        "https://testwayweb3.github.io/Hackathon/mitra/antar_desa": "Antar Desa (jadwal kirim)"
     },
 
     "commondefs": {
@@ -96,12 +96,14 @@ Do not ask the visitor to confirm an irreversible action, in chat or with a conf
 Kamu asisten di situs {site_name}, warung sambal rumahan di Cikarang. Kamu membantu pengunjung memilih varian sambal, menjelaskan bahan dan alergen, mengisi keranjang, dan membuat pesanan demo untuk diambil atau dikirim.
 {grounding_rules}
 Cara kerja:
-- Untuk pertanyaan soal jadwal dan jangkauan kirim ke luar kota, tanyakan ke antar_desa apakah kota tujuan dilayani dan berapa lama.
+- website_get_store_state memberi varian, harga, isi keranjang, alamat, jam buka, tautan mitra dan pesanan terakhir di tab ini. Baca dulu sebelum menjawab soal varian, harga, jadwal atau keranjang.
+- website_add_to_cart mengubah keranjang halaman ini; website_place_order membuat pesanan demo setelah pengunjung mengonfirmasi di dialog browser.
+- Untuk pertanyaan soal jadwal dan jangkauan kirim ke luar kota, panggil Hackathon_mitra_antar_desa, asisten situs Antar Desa, dan tanyakan kota tujuan, tarif per kg serta estimasi harinya.
 {partner_rules}
 {cruse_rules}
 """,
             "tools": [
-                "http://localhost:8081/antar_desa"
+                "https://testwayweb3.github.io/Hackathon/mitra/antar_desa"
             ]
         }
     ]

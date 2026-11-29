@@ -3,7 +3,7 @@
   "networks": {
     "toko_sambal_tini": {},
     "antar_desa": {
-      "pengiriman": "http://localhost:8081/antar_desa"
+      "pengiriman": "https://testwayweb3.github.io/Hackathon/mitra/antar_desa"
     }
   }
 }

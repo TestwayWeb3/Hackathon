@@ -12,10 +12,11 @@ tindakan yang tidak bisa dibatalkan.
 
 | Bagian | Status |
 |---|---|
-| Toko #1 (Sambal Ibu Tini) | jalan di localhost, validator bersih, 18 tes lulus |
+| Toko #1 (Sambal Ibu Tini), `toko-1/` | validator bersih, 18 tes lulus |
+| Mitra `antar_desa`, `mitra/` | validator bersih, 8 tes lulus |
 | Toko #2 dan #3 | belum dibuat |
-| Delivery desk lintas origin | belum dibuat |
-| Deploy publik | belum — mitra masih `localhost` |
+| Delivery desk lintas origin | jalan: toko-1 memanggil `antar_desa` di GitHub Pages setelah pengunjung setuju |
+| Deploy publik | ya — `https://testwayweb3.github.io/Hackathon/toko-1/` dan `https://testwayweb3.github.io/Hackathon/mitra/antar_desa` |
 | Video demo (wajib manusia) | belum direkam |
 
 ## Jalankan
@@ -24,46 +25,74 @@ Butuh Node.js 18+. Runtime browser disalin dari skill resmi `agentify-website`, 
 tidak perlu instalasi paket.
 
 ```powershell
-git clone <url-repo-ini>
-cd pasar-terbuka
-node ../agentic-web/skills/agentify-website/scripts/serve_site.mjs . --host 127.0.0.1 --port 8082
+# toko-1
+node ../agentic-web/skills/agentify-website/scripts/serve_site.mjs toko-1 --host 127.0.0.1 --port 8090
+# mitra, host lain supaya origin-nya berbeda
+node ../agentic-web/skills/agentify-website/scripts/serve_site.mjs mitra --host localhost --port 8091
 ```
 
-Atau, kalau hanya ingin melihat halaman tanpa runtime agen, layani folder ini dengan
+Buka `http://127.0.0.1:8090/`.
+
+Untuk menguji panggilan lintas origin di mesin sendiri, ubah dulu `allowed_peers` di
+`toko-1/agent-manifest.json` ke `["http://localhost:8091"]`, `tools` +
+`link_labels` di `toko_sambal_tini.hocon` ke `http://localhost:8091/antar_desa`, dan
+`links.json` ke URL yang sama, lalu build ulang. Kembalikan ke URL GitHub Pages sebelum
+commit.
+
+Atau, kalau hanya ingin melihat satu halaman tanpa runtime agen, layani folder itu dengan
 server statis apa pun:
 
 ```powershell
-npx --yes serve . -l 8082
+npx --yes serve toko-1 -l 8090
 ```
 
-Buka `http://127.0.0.1:8082/`.
+Buka `http://127.0.0.1:8090/`.
 
 ## Berkas wajib spesifikasi
 
 | Berkas | Isi |
 |---|---|
-| `agent-manifest.json` | jaringan `toko_sambal_tini`, front man `asisten_sambal_tini`, `allowed_peers`, `peer_policy` |
-| `toko_sambal_tini.network.json` | hasil build dari `toko_sambal_tini.hocon` — jangan diedit tangan |
-| `links.json` | ekspor jaringan sendiri + impor mitra `antar_desa` |
+| `toko-1/agent-manifest.json` | jaringan `toko_sambal_tini`, front man `asisten_sambal_tini`, `allowed_peers: ["https://testwayweb3.github.io"]`, `peer_policy.mode: closed` |
+| `toko-1/toko_sambal_tini.network.json` | hasil build dari `toko_sambal_tini.hocon` — jangan diedit tangan |
+| `toko-1/links.json` | ekspor jaringan sendiri + impor mitra `antar_desa` |
+| `mitra/agent-manifest.json` | jaringan `antar_desa`, front man `asisten_antar_desa`, `allowed_peers: ["https://testwayweb3.github.io"]`, `peer_policy.mode: closed` |
+| `mitra/antar_desa.network.json` | hasil build dari `antar_desa.hocon` — jangan diedit tangan |
+| `mitra/bridge/bridge-actions.js` | bacaan yang dibagikan ke toko-1: `get_site_state`, `quote_shipping` |
 
 ## Validasi
 
 ```powershell
+cd toko-1
 node ../agentic-web/skills/agentify-website/scripts/build_network.mjs `
   toko_sambal_tini.hocon --manifest agent-manifest.json --check
+node --test "tests/*.test.mjs"
 
-node --test "tests/"
+cd ../mitra
+node ../agentic-web/skills/agentify-website/scripts/build_network.mjs `
+  antar_desa.hocon --manifest agent-manifest.json --check
+node --test "tests/*.test.mjs"
 ```
 
-`--check` keluar dengan 0 warning dan 0 error. Suite tes: 18 lulus, 0 gagal.
+toko-1 keluar dengan 0 warning dan 0 error; mitra 0 error dan 1 warning sengaja
+(`allowed_peers` memuat origin pemanggil yang tidak dipanggil agennya sendiri — itu
+kontrak lintas-origin, bukan kesalahan). Suite tes: toko-1 18 lulus, mitra 8 lulus.
 
-## Tiga aksi agen
+## Aksi agen
+
+toko-1, jaringan `toko_sambal_tini`:
 
 | Aksi | Jenis | Perilaku |
 |---|---|---|
 | `get_store_state` | baca | menu, keranjang + versi, pesanan terakhir, jam buka |
 | `add_to_cart` | tulis | hanya saat pengunjung meminta; id menu dibatasi `enum` |
 | `place_order` | tidak bisa dibatalkan | dialog konfirmasi di halaman + `expectedVersion` anti-basi |
+
+mitra, jaringan `antar_desa`:
+
+| Aksi | Jenis | Perilaku |
+|---|---|---|
+| `get_site_state` | baca | daftar kota + tarif per kg + estimasi hari, aturan kiriman, gudang, kontak |
+| `quote_shipping` | baca | hitung ongkir satu kota satu berat; menolak kota/berat di luar aturan |
 
 `place_order` menolak `expectedVersion` yang sudah kedaluwarsa, sehingga pesanan tidak
 bisa terduplikasi saat percakapan berjalan lama.
@@ -79,28 +108,38 @@ penuh lewat tombol, formulir, dan keranjang — hanya bagian percakapan agen yan
 ## Struktur
 
 ```
-index.html
-agent-manifest.json
-toko_sambal_tini.network.json
-toko_sambal_tini.hocon
-links.json
-agent-mcp.json
-.well-known/          nsdeploy.json, nsdeploy-agent.json (dibuat oleh build)
-runtime/              salinan tak berubah dari skills/agentify-website/runtime
-bridge/               dibuat oleh build
-script.js  site-actions.js  site.js  styles.css
-tests/
+index.html            pengalih ke toko-1/
+toko-1/               Toko Sambal Ibu Tini (jaringan toko_sambal_tini)
+  agent-manifest.json  toko_sambal_tini.network.json  toko_sambal_tini.hocon
+  links.json  agent-mcp.json  .well-known/       (dibuat oleh build)
+  runtime/            salinan tak berubah dari skills/agentify-website/runtime
+  bridge/             dibuat oleh build
+  script.js  site-actions.js  site.js  styles.css  index.html
+  tests/
+mitra/                Antar Desa (jaringan antar_desa), situs mitra lintas origin
+  agent-manifest.json  antar_desa.network.json  antar_desa.hocon
+  links.json  agent-mcp.json  .well-known/       (dibuat oleh build)
+  runtime/  bridge/  script.js  site-actions.js  site.js  styles.css  index.html
+  tests/
+video/                naskah video demo
 ```
 
 `runtime/` **jangan diedit tangan** — salin ulang dari skill kalau perlu diperbarui.
 
 ## Sebelum deploy
 
-1. Ganti `http://localhost:8081` di `agent-manifest.json` (`allowed_peers`), `links.json`,
-   dan `toko_sambal_tini.hocon` dengan URL https mitra sungguhan.
-2. Build ulang: `build_network.mjs toko_sambal_tini.hocon --manifest agent-manifest.json`.
-3. Host sebagai statis (GitHub Pages, Netlify, atau Vercel). Berkas publik sudah membawa
+Mitra `antar_desa` sekarang publik di
+`https://testwayweb3.github.io/Hackathon/mitra/antar_desa` (folder `mitra/` di repo ini).
+toko-1 sudah memakai URL itu di `agent-manifest.json` (`allowed_peers`), `links.json`, dan
+`toko_sambal_tini.hocon` (`tools` + `link_labels`).
+
+1. Build ulang setiap kali `.hocon` atau manifest berubah:
+   - `build_network.mjs toko_sambal_tini.hocon --manifest agent-manifest.json` di `toko-1/`
+   - `build_network.mjs antar_desa.hocon --manifest agent-manifest.json` di `mitra/`
+2. Host sebagai statis (GitHub Pages, Netlify, atau Vercel). Berkas publik sudah membawa
    header CORS yang dibutuhkan.
+3. Jalankan `check_partner.mjs` pada URL mitra, dengan `--origin` situs pemanggil, setelah
+   keduanya online.
 4. Jalankan skrip validasi compliance resmi hackathon begitu repo panitia merilisnya.
 
 ## Data
