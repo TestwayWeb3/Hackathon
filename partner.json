@@ -1,4 +1,4 @@
 {
-  "_note": "PLACEHOLDER. Satu-satunya tempat URL mitra ditulis. Jalankan `node scripts/sync-partner-url.mjs` setelah mengubahnya, lalu build ulang toko-1. Ganti ke origin repo mitra yang sebenarnya sebelum deploy.",
+  "_note": "Satu-satunya tempat URL mitra ditulis. Origin kedua sudah live dan diverifikasi 2026-12-01 (manifest 200, check_partner OK). Ubah nilai di sini, jalankan `node scripts/sync-partner-url.mjs`, lalu build ulang toko-1.",
   "mitra_url": "https://testwayweb-mitra.github.io/antar_desa"
 }

@@ -1,20 +1,22 @@
 # Pasar Terbuka — Mitra: Antar Desa
 
-Situs mitra **lintas origin** untuk Pasar Terbuka (hackathon agentic-web). Berbeda folder
-*and* kalau di-host, berbeda origin dari `toko-1/`, jadi panggilan asisten toko ke sini
-benar-benar melewati batas situs: kartu izin pengunjung, `allowed_peers` milik pemanggil,
-dan jembatan aksi di origin situs ini.
+Situs mitra **lintas origin** untuk Pasar Terbuka (hackathon agentic-web). Folder ini
+di-deploy sebagai **repo + origin sendiri** (bukan subfolder `testwayweb3.github.io`), jadi
+panggilan asisten toko ke sini benar-benar melewati batas situs: kartu izin pengunjung,
+`allowed_peers` milik pemanggil, dan jembatan aksi di origin situs ini.
 
 Jaringan: `antar_desa`. Front man: `asisten_antar_desa`.
 
-URL publik:
+URL publik (sumbernya `../partner.json`; origin kedua sudah live):
 
 ```
-https://testwayweb3.github.io/Hackathon/mitra/antar_desa
+https://testwayweb-mitra.github.io/antar_desa
 ```
 
-Runtime membaca `<base>/agent-manifest.json` lalu network bernama segmen path terakhir
-(`antar_desa`), jadi base-nya folder `mitra/` dan nama jaringannya harus `antar_desa`.
+Halaman mitra = `https://testwayweb-mitra.github.io/` (situs akar repo itu). Runtime memotong
+segmen terakhir URL sebagai nama jaringan (`antar_desa`) dan membaca `<base>/agent-manifest.json`,
+jadi `agent-manifest.json` harus ada di **akar** repo/origin mitra — bukan di subfolder
+`antar_desa/`.
 
 ## Jalankan
 
@@ -23,8 +25,9 @@ node "C:/Users/Aris Widiyanto/OpenBot/Shared/agentic-web/skills/agentify-website
 ```
 
 Buka `http://localhost:8091/`. Untuk menguji dari toko-1 di mesin sendiri, pakai host
-berbeda (`127.0.0.1`) untuk toko-1 dan `localhost` untuk mitra, lalu ganti URL mitra di
-toko-1 ke `http://localhost:8091/antar_desa` sementara, dan build ulang.
+berbeda (`127.0.0.1`) untuk toko-1 dan `localhost` untuk mitra, set `mitra_url` di
+`../partner.json` ke `http://localhost:8091/antar_desa`, jalankan
+`node ../scripts/sync-partner-url.mjs`, lalu build ulang toko-1. Kembalikan nilainya sesudah itu.
 
 ## Berkas wajib (spesifikasi agentic-web)
 
@@ -86,6 +89,7 @@ links.json
 agent-mcp.json
 .well-known/nsdeploy.json
 .well-known/nsdeploy-agent.json
+.nojekyll       (ikut jadi .nojekyll di akar repo/origin mitra)
 runtime/        (salinan tak berubah dari skills/agentify-website/runtime)
 bridge/         (dibuat oleh build, kecuali bridge-actions.js)
 script.js  site-actions.js  site.js  styles.css

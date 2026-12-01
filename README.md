@@ -15,8 +15,8 @@ tindakan yang tidak bisa dibatalkan.
 | Toko #1 (Sambal Ibu Tini), `toko-1/` | validator bersih, 18 tes lulus |
 | Mitra `antar_desa`, `mitra/` | validator bersih, 8 tes lulus |
 | Toko #2 dan #3 | belum dibuat |
-| Delivery desk lintas origin | jalan: toko-1 memanggil `antar_desa` di GitHub Pages setelah pengunjung setuju |
-| Deploy publik | ya — `https://testwayweb3.github.io/Hackathon/toko-1/` dan `https://testwayweb3.github.io/Hackathon/mitra/antar_desa` |
+| Delivery desk lintas origin | jalan: toko-1 memanggil mitra di origin kedua yang sudah live |
+| Deploy publik | toko-1: `https://testwayweb3.github.io/Hackathon/toko-1/` · mitra: `https://testwayweb-mitra.github.io/` (origin terpisah) |
 | Video demo (wajib manusia) | belum direkam |
 
 ## Jalankan
@@ -33,11 +33,10 @@ node ../agentic-web/skills/agentify-website/scripts/serve_site.mjs mitra --host 
 
 Buka `http://127.0.0.1:8090/`.
 
-Untuk menguji panggilan lintas origin di mesin sendiri, ubah dulu `allowed_peers` di
-`toko-1/agent-manifest.json` ke `["http://localhost:8091"]`, `tools` +
-`link_labels` di `toko_sambal_tini.hocon` ke `http://localhost:8091/antar_desa`, dan
-`links.json` ke URL yang sama, lalu build ulang. Kembalikan ke URL GitHub Pages sebelum
-commit.
+Untuk menguji panggilan lintas origin di mesin sendiri, ubah `mitra_url` di `partner.json`
+menjadi `http://localhost:8091/antar_desa`, jalankan `node scripts/sync-partner-url.mjs`,
+lalu build ulang toko-1 dan mitra. Setelah selesai, kembalikan nilai aslinya dan jalankan
+script + build sekali lagi — jangan commit nilai localhost.
 
 Atau, kalau hanya ingin melihat satu halaman tanpa runtime agen, layani folder itu dengan
 server statis apa pun:
@@ -52,7 +51,7 @@ Buka `http://127.0.0.1:8090/`.
 
 | Berkas | Isi |
 |---|---|
-| `toko-1/agent-manifest.json` | jaringan `toko_sambal_tini`, front man `asisten_sambal_tini`, `allowed_peers: ["https://testwayweb3.github.io"]`, `peer_policy.mode: closed` |
+| `toko-1/agent-manifest.json` | jaringan `toko_sambal_tini`, front man `asisten_sambal_tini`, `allowed_peers: ["https://testwayweb-mitra.github.io"]` (origin mitra), `peer_policy.mode: closed` |
 | `toko-1/toko_sambal_tini.network.json` | hasil build dari `toko_sambal_tini.hocon` — jangan diedit tangan |
 | `toko-1/links.json` | ekspor jaringan sendiri + impor mitra `antar_desa` |
 | `mitra/agent-manifest.json` | jaringan `antar_desa`, front man `asisten_antar_desa`, `allowed_peers: ["https://testwayweb3.github.io"]`, `peer_policy.mode: closed` |
@@ -133,14 +132,16 @@ scripts/
 
 ## Sebelum deploy
 
-Mitra `antar_desa` dipindah ke **origin kedua** (repo GitHub terpisah / host lain), bukan
-subfolder di `testwayweb3.github.io`. URL targetnya ada di **satu tempat**:
+Mitra `antar_desa` sudah dipindah ke **origin kedua** (repo GitHub terpisah), bukan subfolder
+di `testwayweb3.github.io`. Origin itu live: `https://testwayweb-mitra.github.io/`
+(manifest, network, bridge, `.well-known`, `.nojekyll` semua 200, CORS `*`).
+Alamatnya ada di **satu tempat**:
 
 ```json
 partner.json -> "mitra_url": "https://testwayweb-mitra.github.io/antar_desa"
 ```
 
-Nilai itu **placeholder** — ganti ke origin repo mitra yang sebenarnya sebelum deploy, lalu:
+Kalau origin itu berubah lagi, ubah nilai di atas, lalu:
 
 ```powershell
 node scripts/sync-partner-url.mjs
@@ -171,15 +172,14 @@ manifest di folder induknya dan mendapat 404.
 ikut menjadi `.nojekyll` akar repo mitra. Tanpa itu GitHub Pages menjalankan Jekyll dan
 membuang direktori bertitik, sehingga `.well-known/nsdeploy-agent.json` jadi 404.
 
-Langkah deploy (belum dijalankan; butuh approval owner):
-1. Buat repo/origin kedua, lalu salin isi `mitra/` ke akarnya (manifest, `.well-known/`,
-   `runtime/`, `bridge/`, halaman, plus `.nojekyll`).
-2. Ganti `mitra_url` di `partner.json`, jalankan `node scripts/sync-partner-url.mjs`, build
-   ulang toko-1.
-3. Build mitra sekali di repo barunya: `build_network.mjs antar_desa.hocon --manifest
-   agent-manifest.json`.
-4. `node check_partner.mjs <mitra_url> --origin https://testwayweb3.github.io`.
-5. Push kedua repo.
+Langkah deploy:
+1. Repo origin kedua sudah ada dan live (`testwayweb-mitra/testwayweb-mitra.github.io`,
+   isi `mitra/` di akarnya). Kalau `mitra/` berubah, salin lagi ke akar repo itu.
+2. `toko-1` sudah diarahkan ke URL itu lewat `partner.json` + `scripts/sync-partner-url.mjs`
+   dan `toko_sambal_tini.network.json` sudah dibangun ulang.
+3. `node check_partner.mjs https://testwayweb-mitra.github.io/antar_desa --origin
+   https://testwayweb3.github.io` → `OK: can be called`.
+4. Push repo ini setelah approval owner, supaya toko-1 publik memakai URL origin kedua.
 
 ## Batas yang belum tertutup
 

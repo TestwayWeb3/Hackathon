@@ -52,7 +52,7 @@ export class App {
     address: "Jl. Industri Kecil 8, Cikarang Barat, Bekasi",
     phone: "021-5550173",
     hours: "Senin sampai Sabtu, 08.00 sampai 17.00. Minggu tutup.",
-    site: "https://testwayweb3.github.io/Hackathon/mitra/antar_desa",
+    site: "https://testwayweb-mitra.github.io/",
   };
 
   /**

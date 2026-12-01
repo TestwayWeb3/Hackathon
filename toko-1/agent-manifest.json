@@ -25,7 +25,7 @@
     "byok_router": "https://api.otari.ai/api/v1"
   },
   "allowed_peers": [
-    "https://testwayweb3.github.io"
+    "https://testwayweb-mitra.github.io"
   ],
   "peer_policy": {
     "mode": "closed",

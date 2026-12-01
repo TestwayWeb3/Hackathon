@@ -16,7 +16,7 @@ const NETWORK_NAME = "antar_desa";
 const READ_ACTION = "get_site_state";
 const QUOTE_ACTION = "quote_shipping";
 // The page's address in these tests. The DOM stand-in below uses it too.
-const BASE = "https://testwayweb3.github.io/Hackathon/mitra";
+const BASE = "https://testwayweb-mitra.github.io";
 // Most characters one model call may send: the system prompt and every tool definition.
 const CALL_BUDGET = 16000;
 
