@@ -1,0 +1,7 @@
+{
+  "protocol": "nsdeploy-agent-mcp/v1",
+  "network": "toko_digital",
+  "front_man": "asisten_digital",
+  "available": false,
+  "reason": "Ini bundle statis; fasad MCP publik butuh host aplikasi."
+}

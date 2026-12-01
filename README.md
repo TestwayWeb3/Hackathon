@@ -13,8 +13,9 @@ tindakan yang tidak bisa dibatalkan.
 | Bagian | Status |
 |---|---|
 | Toko #1 (Sambal Ibu Tini), `toko-1/` | validator bersih, 18 tes lulus |
+| Toko #2 (Laundry Kilat), `toko-2/` | jaringan `toko_laundry`, validator bersih, 9 tes lulus |
+| Toko #3 (Kios Digital), `toko-3/` | jaringan `toko_digital`, validator bersih, 9 tes lulus |
 | Mitra `antar_desa`, `mitra/` | validator bersih, 8 tes lulus |
-| Toko #2 dan #3 | belum dibuat |
 | Delivery desk lintas origin | jalan: toko-1 memanggil mitra di origin kedua yang sudah live |
 | Deploy publik | toko-1: `https://testwayweb3.github.io/Hackathon/toko-1/` · mitra: `https://testwayweb-mitra.github.io/` (origin terpisah) |
 | Video demo (wajib manusia) | belum direkam |
@@ -66,15 +67,26 @@ node ../../agentic-web/skills/agentify-website/scripts/build_network.mjs `
   toko_sambal_tini.hocon --manifest agent-manifest.json --check
 node --test "tests/*.test.mjs"
 
+cd ../toko-2
+node ../../agentic-web/skills/agentify-website/scripts/build_network.mjs `
+  toko_laundry.hocon --manifest agent-manifest.json --check
+node --test "tests/*.test.mjs"
+
+cd ../toko-3
+node ../../agentic-web/skills/agentify-website/scripts/build_network.mjs `
+  toko_digital.hocon --manifest agent-manifest.json --check
+node --test "tests/*.test.mjs"
+
 cd ../mitra
 node ../../agentic-web/skills/agentify-website/scripts/build_network.mjs `
   antar_desa.hocon --manifest agent-manifest.json --check
 node --test "tests/*.test.mjs"
 ```
 
-toko-1 keluar dengan 0 warning dan 0 error; mitra 0 error dan 1 warning sengaja
-(`allowed_peers` memuat origin pemanggil yang tidak dipanggil agennya sendiri — itu
-kontrak lintas-origin, bukan kesalahan). Suite tes: toko-1 18 lulus, mitra 8 lulus.
+toko-1, toko-2 dan toko-3 keluar dengan 0 warning dan 0 error; mitra 0 error dan 1 warning
+sengaja (`allowed_peers` memuat origin pemanggil yang tidak dipanggil agennya sendiri — itu
+kontrak lintas-origin, bukan kesalahan). Suite tes: toko-1 18, toko-2 9, toko-3 9,
+mitra 8 — semuanya lulus.
 
 ## Aksi agen
 
@@ -107,7 +119,7 @@ penuh lewat tombol, formulir, dan keranjang — hanya bagian percakapan agen yan
 ## Struktur
 
 ```
-index.html            pengalih ke toko-1/
+index.html            pemilih situs: toko-1, toko-2, toko-3, dan mitra
 toko-1/               Toko Sambal Ibu Tini (jaringan toko_sambal_tini)
   agent-manifest.json  toko_sambal_tini.network.json  toko_sambal_tini.hocon
   links.json  agent-mcp.json  .well-known/       (dibuat oleh build)
@@ -115,6 +127,12 @@ toko-1/               Toko Sambal Ibu Tini (jaringan toko_sambal_tini)
   bridge/             dibuat oleh build
   script.js  site-actions.js  site.js  styles.css  index.html
   tests/
+toko-2/               Laundry Kilat (jaringan toko_laundry), pola berkas sama dengan toko-1
+  agent-manifest.json  toko_laundry.network.json  toko_laundry.hocon
+  links.json  bridge/  runtime/  tests/  script.js  site-actions.js  site.js  styles.css  index.html
+toko-3/               Kios Digital (jaringan toko_digital), produk berlisensi
+  agent-manifest.json  toko_digital.network.json  toko_digital.hocon
+  links.json  bridge/  runtime/  tests/  script.js  site-actions.js  site.js  styles.css  index.html
 mitra/                Antar Desa (jaringan antar_desa); saat deploy jadi repo + origin sendiri
   agent-manifest.json  antar_desa.network.json  antar_desa.hocon
   links.json  agent-mcp.json  .well-known/       (dibuat oleh build)

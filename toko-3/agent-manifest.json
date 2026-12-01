@@ -1,0 +1,81 @@
+{
+  "brand": "Kios Digital",
+  "networks": [
+    {
+      "name": "toko_digital",
+      "front_man": "asisten_digital",
+      "hocon": "./toko_digital.network.json",
+      "description": "Tanyakan produk digital, harga per lisensi, isi berkas dan aturan lisensi, lalu isi keranjang dan buat pesanan demo.",
+      "tags": [
+        "agentified-website",
+        "pasar-terbuka"
+      ],
+      "sample_queries": [
+        "Template Notion rencana usaha isinya apa dan harganya berapa?",
+        "Preset Lightroom boleh dipakai di berapa perangkat?",
+        "Font Aksara Nusantara dapat berkas apa saja?",
+        "Kalau beli dua lisensi font, totalnya berapa?",
+        "Bisa minta versi cetak dikirim ke rumah?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [
+    "https://testwayweb-mitra.github.io"
+  ],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Hanya menghubungi situs yang tampil di halaman publik situs ini, dan hanya lewat aksi lokal halaman."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "toko_digital",
+    "front_man": "asisten_digital",
+    "available": false,
+    "reason": "Ini bundle statis; fasad MCP publik butuh host aplikasi."
+  },
+  "theme": {
+    "primary": "#6a4f9b"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "toko_digital",
+        "front_man": "asisten_digital",
+        "aliases": [
+          "toko_digital",
+          "asisten_digital"
+        ],
+        "url": "toko_digital"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_store_state",
+      "add_to_cart",
+      "place_order"
+    ]
+  }
+}

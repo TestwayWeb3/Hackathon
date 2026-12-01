@@ -1,0 +1,11 @@
+{
+  "networks": [
+    {
+      "name": "toko_digital"
+    }
+  ],
+  "actions": {
+    "version": 1,
+    "module": "./bridge-actions.js"
+  }
+}

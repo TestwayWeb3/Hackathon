@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Laundry Kilat, Cikarang: paket cuci per kilo, antar sendiri atau dijemput kurir, dengan asisten yang bisa mengisi keranjang.">
+    <title>Laundry Kilat - Cikarang</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="styles.css">
+    <script type="module" src="script.js"></script>
+    <script type="module" src="site.js"></script>
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="#">Laundry <span>Kilat</span></a>
+      <nav aria-label="Navigasi utama"><a href="#menu">Paket</a><a href="#cart">Pesanan</a><a href="#visit">Outlet</a><a href="#assistant">Tanya</a></nav>
+    </header>
+    <main>
+      <section class="intro" aria-labelledby="welcome">
+        <p class="eyebrow">Jl. Industri Kecil 12 &middot; Cikarang Barat, Bekasi</p>
+        <h1 id="welcome">Cucian bersih.<br>Ditimbang di depanmu.</h1>
+        <p>Antar sendiri ke outlet atau minta kurir menjemput. Bayar setelah ditimbang.</p>
+        <p id="demo-note" class="demo-note">Demo pengembang: harga dan jadwal di halaman ini data contoh, tanpa pembayaran dan tanpa penjemputan nyata.</p>
+      </section>
+
+      <div class="ordering-layout">
+        <section id="menu" aria-labelledby="menu-heading">
+          <h2 id="menu-heading">Paket</h2>
+          <p id="menu-note">Harga per kilogram, dalam rupiah. Minimal 2 kg per sekali antar, maksimal 30 kg.</p>
+          <p id="kitchen-note">Cucian dicampur dalam satu mesin per paket. Beri tahu di outlet bila ada pakaian bayi atau bahan khusus.</p>
+          <div id="menu-items" class="menu-items"></div>
+          <noscript>Aktifkan JavaScript untuk melihat paket dan memesan.</noscript>
+        </section>
+
+        <section id="cart" class="cart" aria-labelledby="cart-heading">
+          <h2 id="cart-heading">Pesanan kamu</h2>
+          <p id="empty-cart">Keranjang masih kosong. Tambahkan satu paket dulu.</p>
+          <ul id="cart-items" class="cart-items"></ul>
+          <p class="total">Total <strong id="cart-total">Rp0</strong></p>
+          <form id="checkout-form">
+            <label for="customer-name">Nama kamu</label>
+            <input id="customer-name" name="customerName" autocomplete="name" required maxlength="80">
+            <label for="fulfillment">Antar sendiri atau dijemput</label>
+            <select id="fulfillment" name="fulfillment">
+              <option value="dropoff">Antar sendiri ke outlet</option>
+              <option value="pickup">Dijemput kurir (ongkir Rp5.000)</option>
+            </select>
+            <div id="delivery-fields" hidden>
+              <label for="address">Alamat penjemputan</label>
+              <textarea id="address" name="address" autocomplete="street-address" rows="3" maxlength="300" disabled></textarea>
+            </div>
+            <button id="place-order" type="submit" disabled>Buat pesanan demo</button>
+          </form>
+        </section>
+      </div>
+
+      <p id="cart-status" class="visually-hidden" role="status"></p>
+
+      <section id="confirmation" class="confirmation" aria-labelledby="confirmation-heading" tabindex="-1" hidden>
+        <p class="eyebrow">Terima kasih</p>
+        <h2 id="confirmation-heading">Pesanan demo diterima</h2>
+        <p id="order-summary"></p>
+        <ul id="order-items"></ul>
+        <p id="order-total"></p>
+        <p>Konfirmasi ini simulasi. Muat ulang halaman untuk menghapusnya.</p>
+      </section>
+
+      <section id="visit" class="visit" aria-labelledby="visit-heading">
+        <h2 id="visit-heading">Outlet kami</h2>
+        <p id="visit-note">Jl. Industri Kecil 12, Cikarang Barat, Bekasi. Telepon 021-5550144.</p>
+        <p id="opening-hours">Buka Senin sampai Sabtu 07.00 sampai 21.00, Minggu 08.00 sampai 14.00.</p>
+        <p id="around-note">Kurir menjemput area Cikarang dan Bekasi. Di luar itu belum dilayani.
+          Kirim paket ke luar kota? Mitra logistik kami
+          <a href="https://testwayweb-mitra.github.io/">Antar Desa</a> melayani pengiriman paket antar kota.</p>
+      </section>
+
+      <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+        <h2 id="assistant-heading">Tanya Laundry Kilat</h2>
+        <p>Tanyakan paket, tarif per kilo, estimasi selesai, jam antar jemput, atau isi keranjang dan buat pesanan demo.</p>
+        <p class="assistant-note">Pesanmu dan data halaman ini dikirim ke penyedia LLM yang kamu pilih di pengaturan. Tindakan yang tidak bisa dibatalkan selalu kamu konfirmasi dulu.</p>
+        <p id="assistant-status" role="status">Menghubungkan asisten. Kalau pesan ini tetap, asisten gagal dimuat. Halaman tetap bisa dipakai langsung.</p>
+        <div id="agent-app">
+          <div data-ns-slot="header"></div>
+          <div class="assistant-tools">
+            <div data-ns-slot="agents"></div>
+            <details class="assistant-settings">
+              <summary>Pengaturan model AI</summary>
+              <div data-ns-slot="settings"></div>
+            </details>
+          </div>
+          <div data-ns-slot="chat"></div>
+        </div>
+      </section>
+    </main>
+    <footer>Laundry Kilat &middot; Jl. Industri Kecil 12, Cikarang &middot; 021-5550144 &middot; Data contoh untuk Pasar Terbuka. Tidak ada pembayaran atau penjemputan nyata.</footer>
+  </body>
+</html>

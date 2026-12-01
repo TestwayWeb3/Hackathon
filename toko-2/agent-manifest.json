@@ -1,0 +1,81 @@
+{
+  "brand": "Laundry Kilat",
+  "networks": [
+    {
+      "name": "toko_laundry",
+      "front_man": "asisten_laundry",
+      "hocon": "./toko_laundry.network.json",
+      "description": "Tanyakan paket cuci, tarif per kilogram, estimasi selesai, aturan berat dan jam antar jemput, lalu isi keranjang dan buat pesanan demo.",
+      "tags": [
+        "agentified-website",
+        "pasar-terbuka"
+      ],
+      "sample_queries": [
+        "Paket cuci setrika berapa per kilo dan selesai berapa hari?",
+        "Kalau cucian saya 5 kg, totalnya berapa?",
+        "Bisa dijemput kurir ke rumah saya di Bekasi hari ini?",
+        "Minimal berapa kilo untuk sekali antar?",
+        "Selimut bisa dicuci di sini?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [
+    "https://testwayweb-mitra.github.io"
+  ],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Hanya menghubungi situs yang tampil di halaman publik situs ini, dan hanya lewat aksi lokal halaman."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "toko_laundry",
+    "front_man": "asisten_laundry",
+    "available": false,
+    "reason": "Ini bundle statis; fasad MCP publik butuh host aplikasi."
+  },
+  "theme": {
+    "primary": "#1d6f8b"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "toko_laundry",
+        "front_man": "asisten_laundry",
+        "aliases": [
+          "toko_laundry",
+          "asisten_laundry"
+        ],
+        "url": "toko_laundry"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_store_state",
+      "add_to_cart",
+      "place_order"
+    ]
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "toko_laundry",
+      "front_man": "asisten_laundry",
+      "aliases": [
+        "toko_laundry",
+        "asisten_laundry"
+      ],
+      "url": "toko_laundry"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "networks": {
+    "toko_laundry": {},
+    "antar_desa": {
+      "pengiriman": "https://testwayweb-mitra.github.io/antar_desa"
+    }
+  }
+}
