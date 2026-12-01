@@ -63,12 +63,12 @@ Buka `http://127.0.0.1:8090/`.
 
 ```powershell
 cd toko-1
-node ../agentic-web/skills/agentify-website/scripts/build_network.mjs `
+node ../../agentic-web/skills/agentify-website/scripts/build_network.mjs `
   toko_sambal_tini.hocon --manifest agent-manifest.json --check
 node --test "tests/*.test.mjs"
 
 cd ../mitra
-node ../agentic-web/skills/agentify-website/scripts/build_network.mjs `
+node ../../agentic-web/skills/agentify-website/scripts/build_network.mjs `
   antar_desa.hocon --manifest agent-manifest.json --check
 node --test "tests/*.test.mjs"
 ```
@@ -116,31 +116,70 @@ toko-1/               Toko Sambal Ibu Tini (jaringan toko_sambal_tini)
   bridge/             dibuat oleh build
   script.js  site-actions.js  site.js  styles.css  index.html
   tests/
-mitra/                Antar Desa (jaringan antar_desa), situs mitra lintas origin
+mitra/                Antar Desa (jaringan antar_desa); saat deploy jadi repo + origin sendiri
   agent-manifest.json  antar_desa.network.json  antar_desa.hocon
   links.json  agent-mcp.json  .well-known/       (dibuat oleh build)
   runtime/  bridge/  script.js  site-actions.js  site.js  styles.css  index.html
   tests/
+  .nojekyll           ikut pindah jadi .nojekyll di akar repo mitra
 video/                naskah video demo
+partner.json          satu-satunya tempat URL mitra ditulis
+scripts/
+  sync-partner-url.mjs  salin partner.json ke links.json, hocon, manifest, halaman mitra
+.nojekyll             Jekyll mati di repo ini (toko-1 + .well-known)
 ```
 
 `runtime/` **jangan diedit tangan** — salin ulang dari skill kalau perlu diperbarui.
 
 ## Sebelum deploy
 
-Mitra `antar_desa` sekarang publik di
-`https://testwayweb3.github.io/Hackathon/mitra/antar_desa` (folder `mitra/` di repo ini).
-toko-1 sudah memakai URL itu di `agent-manifest.json` (`allowed_peers`), `links.json`, dan
-`toko_sambal_tini.hocon` (`tools` + `link_labels`).
+Mitra `antar_desa` dipindah ke **origin kedua** (repo GitHub terpisah / host lain), bukan
+subfolder di `testwayweb3.github.io`. URL targetnya ada di **satu tempat**:
 
-1. Build ulang setiap kali `.hocon` atau manifest berubah:
-   - `build_network.mjs toko_sambal_tini.hocon --manifest agent-manifest.json` di `toko-1/`
-   - `build_network.mjs antar_desa.hocon --manifest agent-manifest.json` di `mitra/`
-2. Host sebagai statis (GitHub Pages, Netlify, atau Vercel). Berkas publik sudah membawa
-   header CORS yang dibutuhkan.
-3. Jalankan `check_partner.mjs` pada URL mitra, dengan `--origin` situs pemanggil, setelah
-   keduanya online.
-4. Jalankan skrip validasi compliance resmi hackathon begitu repo panitia merilisnya.
+```json
+partner.json -> "mitra_url": "https://testwayweb-mitra.github.io/antar_desa"
+```
+
+Nilai itu **placeholder** — ganti ke origin repo mitra yang sebenarnya sebelum deploy, lalu:
+
+```powershell
+node scripts/sync-partner-url.mjs
+cd toko-1
+node ../../agentic-web/skills/agentify-website/scripts/build_network.mjs `
+  toko_sambal_tini.hocon --manifest agent-manifest.json
+```
+
+Script itu menyalin nilai tersebut ke `toko-1/links.json`, `toko-1/toko_sambal_tini.hocon`
+(`tools`, `link_labels`, dan nama tool di baris "Cara kerja"),
+`toko-1/agent-manifest.json` (`allowed_peers`), `mitra/script.js`, dan `mitra/tests`.
+`--check` melaporkan drift tanpa menulis. Build tidak punya variabel untuk `tools` dan
+`link_labels`, jadi ini cara satu tempat yang tersedia tanpa abstraksi baru.
+
+Kenapa bukan subfolder: dua repo di akun GitHub yang sama tetap satu origin
+(`testwayweb3.github.io`), jadi origin kedua butuh akun GitHub lain dengan repo
+`<akun>.github.io`, atau host lain (Netlify/Vercel/Cloudflare Pages).
+
+Bentuk URL mengikuti spesifikasi agentic-web (`references/linking.md`,
+`references/bundle_and_hosting.md`): **folder yang memegang `agent-manifest.json`, lalu nama
+jaringan**. Repo mitra di-deploy sebagai situs akar, jadi manifest ada di
+`https://testwayweb-mitra.github.io/agent-manifest.json` dan halaman di `/`. Jangan pindahkan
+isi mitra ke `mitra/antar_desa/`: runtime memotong segmen terakhir sebagai nama jaringan
+(`runtime/engine.js` `resolveRemote`, `scripts/check_partner.mjs`), sehingga pemanggil mencari
+manifest di folder induknya dan mendapat 404.
+
+`.nojekyll` wajib di **dua repo**: `.nojekyll` di akar repo ini, dan `mitra/.nojekyll` yang
+ikut menjadi `.nojekyll` akar repo mitra. Tanpa itu GitHub Pages menjalankan Jekyll dan
+membuang direktori bertitik, sehingga `.well-known/nsdeploy-agent.json` jadi 404.
+
+Langkah deploy (belum dijalankan; butuh approval owner):
+1. Buat repo/origin kedua, lalu salin isi `mitra/` ke akarnya (manifest, `.well-known/`,
+   `runtime/`, `bridge/`, halaman, plus `.nojekyll`).
+2. Ganti `mitra_url` di `partner.json`, jalankan `node scripts/sync-partner-url.mjs`, build
+   ulang toko-1.
+3. Build mitra sekali di repo barunya: `build_network.mjs antar_desa.hocon --manifest
+   agent-manifest.json`.
+4. `node check_partner.mjs <mitra_url> --origin https://testwayweb3.github.io`.
+5. Push kedua repo.
 
 ## Batas yang belum tertutup
 
@@ -149,11 +188,10 @@ kunci API milik pengunjung. Yang sudah terbukti hanya lapisan-lapisan di bawahny
 
 | Sudah terbukti | Belum terbukti |
 |---|---|
-| Runtime policy lolos (`bridge-actions.js` hanya melayani `allowed_peers`) | Percakapan agen nyata dari `toko-1` ke `mitra/antar_desa` di dua origin berbeda |
-| `build_network.mjs --check` bersih di kedua situs | Model membaca `quote_shipping` lalu menjawab pengunjung |
-| Tes: toko-1 18/18, mitra 8/8 | Konsen pengunjung dan hasil panggilan lewat UI runtime |
-| `check_partner.mjs --origin https://testwayweb3.github.io` → `OK: can be called` | — |
-| Berkas publik 200 (manifest, network, links, bridge) | — |
+| Runtime policy lolos (`bridge-actions.js` hanya melayani `allowed_peers`) | Percakapan agen nyata dari `toko-1` ke mitra di origin kedua |
+| `build_network.mjs --check` bersih di kedua situs; `node --test` 18/18 dan 8/8 | Model membaca `quote_shipping` lalu menjawab pengunjung |
+| `check_partner.mjs` → `OK: can be called` (diuji lokal, `localhost` vs `127.0.0.1`) | `check_partner.mjs` pada origin mitra yang sebenarnya |
+| Berkas publik di disk lolos `--check`; `.well-known` 200 lewat `serve_site` | Berkas publik 200 di GitHub Pages (butuh push) |
 
 Artinya: kontrak, build, dan penyajian publiknya sudah diuji; percakapan penuh
 agen-ke-agen di browser belum. Uji itu butuh kunci API pengunjung dan satu sesi manusia
