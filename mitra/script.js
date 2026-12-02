@@ -38,7 +38,7 @@ export class App {
     rounding: "Berat dibulatkan ke atas per kilogram.",
     pickupCutOff: "14:00",
     pickupNote: "Kiriman diterima di gudang Cikarang sampai 14.00 untuk berangkat hari itu.",
-    items: "Paket 5 sampai 25 kg: barang kering, tidak mudah pecah, tidak berisi cairan atau baterai.",
+    items: "Paket 1 sampai 25 kg (di bawah 1 kg dihitung 1 kg): barang kering, tidak mudah pecah, tidak berisi cairan atau baterai.",
     coverage: "Kota di luar daftar belum dilayani. Tidak ada layanan same-day atau antar langsung.",
     payment: "Bayar tunai atau transfer di gudang. Tanpa cod dan tanpa asuransi.",
   };
